@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watafruzhi | Directorio de Anime Retro</title>
+    <meta name="description" content="Indexador y directorio de anime retro. Encuentra enlaces de descarga de tus series clásicas favoritas.">
+    <meta name="theme-color" content="#e812be">
+    <meta property="og:title" content="Watafruzhi | Directorio de Anime Retro">
+    <meta property="og:description" content="Encuentra enlaces de tus series favoritas.">
+    <meta property="og:image" content="">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎌</text></svg>">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Delicious+Handrawn&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&display=swap" rel="stylesheet">
+
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #121212;
+            --nav-bg: #1a1a21;
+            --text-main: #e0e0e0;
+            --accent: #e812be;
+            --accent-hover: #ff2be5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .main-content {
+                     flex: 1;
+                     width: 100%;}
+
+       
+
+        /* --- HEADER & NAVBAR --- */
+        .header {
+            background-color: var(--nav-bg);
+            padding: 15px 30px;       
+            text-decoration: none;     
+            transition: color 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        
+        .logo {
+            color: #ffffff;
+            font-size: 2.4rem;
+            font-family: 'Delicious Handrawn', cursive;
+            text-decoration: none;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+       .logo:hover{color: #e812be;}
+
+       .slogan {
+    color: #bbb;
+    font-family: 'Edu NSW ACT Foundation', cursive;
+    font-size: 0,8rem;
+    margin-top: 5px; 
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 1px #000;
+}
+
+
+        /* Menú Hamburguesa */
+        .menu-toggle {
+            display: none;
+            color: var(--text-main);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .nav-bar ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-bar a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-family: 'Faculty Glyphic', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-bar a:hover, .nav-bar a.active {
+            color: var(--accent);
+        }
+
+        /* Buscador */
+        .search-container {
+            position: relative;
+        }
+
+        #busqueda {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid #444;
+            background-color: #222;
+            color: #fff;
+            outline: none;
+            width: 250px;
+            transition: all 0.3s;
+        }
+
+        #busqueda:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 8px rgba(232, 18, 190, 0.4);
+        }
+
+        #resultados {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    width: 100%;
+    background: var(--nav-bg);
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+    max-height: 70vh;          
+    overflow-y: auto;
+    scrollbar-width: none;     
+    z-index: 1001;
+    display: none;
+}
+        .resultado-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            text-decoration: none;
+            color: var(--text-main);
+            border-bottom: 1px solid #333;
+            transition: background 0.2s;
+        }
+
+        .resultado-item:hover {
+            background-color: #2a2a35;
+        }
+
+        #resultados::-webkit-scrollbar { display: none; } 
+
+.resultado-item { font-size: 1.05rem; padding: 12px; }
+
+.resultado-item img {
+    width: 55px;
+    height: 76px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-right: 14px;
+}
+
+        .sin-resultados {
+    padding: 12px 15px;
+    color: #888;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+                /* --- FOOTER --- */
+        .footer {
+            background-color: var(--nav-bg);
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid #333;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .footer p {
+            font-size: 0.85rem;
+            color: #777;
+            max-width: 800px;
+            margin: 0 auto 15px auto;
+        }
+
+        .footer-links {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* --- MEDIA QUERIES (RESPONSIVE) --- */
+        @media (max-width: 850px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            
+            .nav-bar {
+                display: none;
+                width: 100%;
+                position: absolute;
+                top: 100%; 
+                left: 0;
+                background-color: var(--nav-bg);
+                border-top: 1px solid #333;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.6);
+            }
+
+            .nav-bar.active {
+                display: block;
+            }
+
+            .nav-bar ul {
+                flex-direction: column;
+                align-items: center;
+                padding: 15px 0; 
+                gap: 15px;
+            }
+
+   
+            .nav-bar a {
+                display: block;
+                padding: 10px 20px;
+                width: 100%;
+                text-align: center;
+            }
+
+            .header {
+                flex-wrap: wrap;
+                position: relative; 
+            }
+
+            .search-container {
+                order: 3;
+                width: 100%;
+                margin-top: 15px;
+                display: flex;
+                justify-content: center;
+            }
+
+            #busqueda {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+
+
+        /* --- CONTENEDOR PRINCIPAL VER.HTML --- */
+.ver-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#titulo {
+    font-size: 2.2rem;
+    font-family: 'Faculty Glyphic', sans-serif;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 25px;
+    letter-spacing: 0.5px;
+}
+
+#portada {
+    max-width: 100%;
+    width: 600px; 
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    margin-bottom: 30px;
+    border: 2px solid #333;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-family: 'Faculty Glyphic', sans-serif;
+    color: var(--accent);
+    margin-bottom: 15px;
+    text-align: center;
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+    width: 100%;
+}
+
+.sinopsis-box {
+    width: 100%;
+    background-color: var(--nav-bg);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+/* --- FICHA TÉCNICA DESPLEGABLE --- */
+.ficha-box { width: 100%; margin-bottom: 30px; }
+
+.btn-toggle {
+    width: 100%;
+    background-color: #252530;
+    color: #fff;
+    border: 1px solid #444;
+    padding: 15px;
+    font-size: 1.2rem;
+    font-family: 'Faculty Glyphic', sans-serif;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.3s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.btn-toggle:hover { background-color: #2f2f3d; }
+
+.ficha-content {
+    background-color: #16161c;
+    padding: 20px;
+    border-radius: 0 0 8px 8px;
+    border: 1px solid #333;
+    border-top: none;
+}
+.ficha-content p { margin-bottom: 8px; font-size: 0.95rem; color: #ccc; }
+.ficha-content p b { color: var(--accent); }
+
+/* --- LINKS OFICIALES --- */
+.official-links-container { width: 100%; margin-bottom: 30px; text-align: center; }
+.links-grid { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+.btn-oficial {
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s;
+}
+.btn-oficial:hover { transform: translateY(-3px); }
+.btn-netflix { background-color: #E50914; }
+.btn-crunchyroll { background-color: #F47521; }
+.btn-prime { background-color: #00A8E1; }
+.btn-gen { background-color: #555; }
+
+.sin-oficial {
+    display: inline-block;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px dashed #555;
+    border-radius: 8px;
+    color: #aaa;
+    font-size: 0.95rem;
+}
+.sin-oficial i { color: var(--accent); margin-right: 6px; }
+
+/* --- CAJA ROJA DE DESCARGAS --- */
+.downloads-section { width: 100%; margin-bottom: 50px; }
+.warning-box {
+    background-color: rgba(220, 38, 38, 0.1);
+    border: 2px solid #dc2626;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+.warning-box p { color: #fca5a5; margin-bottom: 20px; font-size: 0.95rem; }
+.btn-reveal {
+    background-color: #dc2626;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+}
+.btn-reveal:hover { background-color: #b91c1c; }
+.descargas-content { margin-top: 25px; padding-top: 20px; border-top: 1px dashed #dc2626; }
+.one-part { color: #fff; margin: 15px 0 10px 0; font-family: 'Nunito', sans-serif; font-size: 1.1rem; }
+
+.btn-max { background-color: #002be7; }
+.btn-disney { background-color: #113ccf; }
+.btn-mercadoplay { background-color: #ffe600; color: #333; }
+.btn-pluto { background-color: #ffeb00; color: #000; }
+
+.btn-descarga {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin: 8px; padding: 14px 28px; border-radius: 8px;
+    font-weight: bold; font-size: 1rem; color: #fff; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-descarga:hover { transform: translateY(-3px); box-shadow: 0 6px 16px var(--glow); }
+
+.dl-drive     { background: #1e9e4a; --glow: rgba(30, 158, 74, 0.5); }   /* verde */
+.dl-mediafire { background: #1a73e8; --glow: rgba(26, 115, 232, 0.5); }  /* azul */
+.dl-mega      { background: #d9272e; --glow: rgba(217, 39, 46, 0.5); }   /* rojo */
+.dl-terabox   { background: #38bdf8; color: #0b1220; --glow: rgba(56, 189, 248, 0.5); } /* celeste */
+.dl-otro      { background: #e812be; --glow: rgba(232, 18, 190, 0.5); }  /* rosa de la web */
+
+.aviso-pendiente {
+    margin: 10px 0 0; padding: 16px 20px; text-align: center;
+    background: rgba(220, 38, 38, 0.1); border: 1px dashed #dc2626;
+    border-radius: 8px; color: #ffcf8a; line-height: 1.5;
+}
+.aviso-pendiente i { margin-right: 6px; }
+
+
+ </style>
+</head>
+<body>
+
+    <header class="header">   
+        <div class="logo-container"> 
+            <a class="logo" href="index.html">Watafruzhi</a>
+            <p class="slogan">Directorio de Animación Olvidada</p>
+        </div>
+
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+        <nav class="nav-bar" id="nav-menu">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="repert.html">Repertorio</a></li>
+                <li><a href="hentai.html">Hentai</a></li>
+            </ul>          
+        </nav>
+
+        <div class="search-container">
+            <input type="text" id="busqueda" placeholder="Buscar serie..." autocomplete="off" />
+            <div id="resultados"></div>
+        </div>
+    </header>
+
+
+    <div class="main-content">
+    <div class="ver-container">
+        <h1 id="titulo">Cargando...</h1>
+        <img id="portada" src="" alt="Portada del Anime">
+            
+        <div class="sinopsis-box">
+            <h2 class="section-title">Sinopsis</h2>
+            <p id="sinopsis"></p>
+        </div>
+
+        <div class="ficha-box">
+            <button id="btn-toggle-ficha" class="btn-toggle">
+                Ficha Técnica <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div id="lista-ficha" class="ficha-content" style="display: none;"></div>
+        </div>
+
+        <div id="capturas-section" class="capturas-box" style="display: none; width: 100%; text-align: center; margin-bottom: 30px;">
+            <h2 class="section-title">Capturas</h2>
+            <img id="capturas-img" src="" alt="Capturas del Anime" style="max-width: 100%; border-radius: 8px; border: 2px solid #333;">
+        </div>
+
+        <div id="oficial-section" class="official-links-container" style="display: none;">
+            <h2 class="section-title">Ver Oficialmente</h2>
+            <div id="official-links" class="links-grid"></div>
+        </div>
+
+        <div class="downloads-section">
+            <h2 class="section-title">Descargas</h2>
+            <div class="warning-box">
+                <p><i class="fa-solid fa-triangle-exclamation"></i> <strong>Aviso de Responsabilidad:</strong> Watafruzhi no aloja ningún archivo. Los siguientes enlaces dirigen a servidores de terceros y no son oficiales de la web ni de los creadores originales. Su uso y descarga quedan bajo la estricta responsabilidad del usuario.</p>
+                
+                <button id="btn-reveal-downloads" class="btn-reveal" onclick="this.style.display='none'; document.getElementById('contenedor-descargas').style.display='block';">Acepto y quiero ver los enlaces</button>
+                
+                <div id="contenedor-descargas" class="descargas-content" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+   <footer class="footer">
+        <p>Ningún video se encuentra alojado en nuestros servidores. Watafruzhi funciona exclusivamente como un directorio de indexación automática/manual de enlaces públicos de terceros.</p>
+        <div class="footer-links">
+            <a href="aviso-legal.html">Aviso Legal y Transparencia</a>
+               <a href="contacto.html">Contacto</a>
+        </div>
+        <p>© <span id="year"></span> Watafruzhi Indexer</p>
+    </footer>
+
+    <script src="js/animes.js"></script> 
+    <script src="js/hentais.js"></script>
+
+    <script>
+        document.getElementById("year").innerHTML = new Date().getFullYear();
+
+        // --- Lógica del Menú Hamburguesa ---
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileMenu.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+
+        // --- Lógica del Buscador ---
+        const inputBusqueda = document.getElementById('busqueda');
+        const contenedorResultados = document.getElementById('resultados');
+
+        inputBusqueda.addEventListener('input', function() {
+            const query = this.value.toLowerCase().trim();
+            contenedorResultados.innerHTML = '';
+
+            if (query.length > 1 && typeof dbAnimes !== 'undefined') {
+                let coincidencias = 0;
+                
+                for (const key in dbAnimes) {
+                    const anime = dbAnimes[key];
+                    if (anime.tituloBusqueda.toLowerCase().includes(query) || anime.titulo.toLowerCase().includes(query)) {
+                        
+                        const a = document.createElement('a');
+                        a.href = 'ver.html?id=' + key;
+                        a.className = 'resultado-item';
+                        
+                        const imgUrl = anime.portadaBusqueda ? anime.portadaBusqueda : anime.portada;
+                        
+                        a.innerHTML = `
+                            <img src="${imgUrl}" alt="${anime.tituloBusqueda}">
+                            <span>${anime.tituloBusqueda}</span>
+                        `;
+                        contenedorResultados.appendChild(a);
+                        coincidencias++;
+                    }
+                    if(coincidencias >= 8) break;
+                }
+
+                if (coincidencias === 0) {
+    const sinResultados = document.createElement('div');
+    sinResultados.className = 'sin-resultados';
+    sinResultados.textContent = 'No hay resultados.';
+    contenedorResultados.appendChild(sinResultados);
+}
+contenedorResultados.style.display = 'block';
+            } else {
+                contenedorResultados.style.display = 'none';
+            }
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!inputBusqueda.contains(e.target) && !contenedorResultados.contains(e.target)) {
+                contenedorResultados.style.display = 'none';
+            }
+        });
+
+        // Cerrar resultados con la tecla ESC
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        contenedorResultados.style.display = 'none';
+        inputBusqueda.blur(); // quita el foco de la barra
+    }
+});
+
+
+   
+    document.addEventListener("DOMContentLoaded", function() {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        const tipo = params.get('type');
+
+        let anime = null;
+        if (tipo === 'h' && typeof dbHentais !== 'undefined') {
+            anime = dbHentais[id]; 
+        } else if (typeof dbAnimes !== 'undefined') {
+            anime = dbAnimes[id];
+        }
+
+        if (anime) {
+            // Textos básicos
+            document.title = `Descargar ${anime.tituloBusqueda || anime.titulo} [Sub Español] - Watafruzhi`;
+            document.getElementById('titulo').innerText = anime.titulo; 
+            document.getElementById('portada').src = anime.portada;
+            document.getElementById('sinopsis').innerHTML = anime.sinopsis;
+
+     
+            const cajaFicha = document.getElementById('lista-ficha');
+            anime.ficha.forEach(dato => {
+                const textoLimpiado = dato.toLowerCase();
+ 
+                if (!textoLimpiado.includes("fansub:") && !textoLimpiado.includes("servidor:")) {
+                    const p = document.createElement('p');
+                    const partes = dato.split(":");
+                    if(partes.length > 1) {
+                        p.innerHTML = `<b>${partes[0]}:</b> ${partes.slice(1).join(":")}`;
+                    } else {
+                        p.innerHTML = dato;
+                    }
+                    cajaFicha.appendChild(p);
+                }
+            });
+
+            // Lógica Botón Ficha Técnica
+            const btnFicha = document.getElementById('btn-toggle-ficha');
+            const contFicha = document.getElementById('lista-ficha');
+            btnFicha.addEventListener('click', function() {
+                if(contFicha.style.display === 'none') {
+                    contFicha.style.display = 'block';
+                    btnFicha.innerHTML = 'Ficha Técnica <i class="fa-solid fa-chevron-up"></i>';
+                } else {
+                    contFicha.style.display = 'none';
+                    btnFicha.innerHTML = 'Ficha Técnica <i class="fa-solid fa-chevron-down"></i>';
+                }
+            });
+
+          // Cargar imagen de Capturas
+            if (anime.capturas && anime.capturas !== "") {
+                document.getElementById('capturas-section').style.display = 'block';
+                document.getElementById('capturas-img').src = anime.capturas;
+            }
+
+// --- Enlaces Oficiales (Manual + Automático con TMDB/JustWatch) ---
+const TMDB_API_KEY = "1ec319536de1427969d782cf44b3e79d";
+const PAISES_LATAM = ["AR", "MX", "CL", "CO"]; // Orden de prioridad
+
+function renderizarBotonOficial(plataforma, url, contenedor) {
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+
+    let claseColor = "btn-gen";
+    let icono = "fa-solid fa-play";
+    const nombrePlat = plataforma.toLowerCase();
+
+    if (nombrePlat.includes("netflix")) { claseColor = "btn-netflix"; icono = "fa-solid fa-play"; }
+    else if (nombrePlat.includes("crunchyroll")) { claseColor = "btn-crunchyroll"; icono = "fa-solid fa-tv"; }
+    else if (nombrePlat.includes("prime") || nombrePlat.includes("amazon")) { claseColor = "btn-prime"; icono = "fa-brands fa-amazon"; }
+    else if (nombrePlat.includes("hbo") || nombrePlat.includes("max")) { claseColor = "btn-max"; icono = "fa-solid fa-m"; }
+    else if (nombrePlat.includes("disney")) { claseColor = "btn-disney"; icono = "fa-brands fa-disney"; }
+    else if (nombrePlat.includes("mercado")) { claseColor = "btn-mercadoplay"; icono = "fa-solid fa-bag-shopping"; }
+    else if (nombrePlat.includes("pluto")) { claseColor = "btn-pluto"; icono = "fa-solid fa-meteor"; }
+
+    a.className = `btn-oficial ${claseColor}`;
+    a.innerHTML = `<i class="${icono}"></i> Ver en ${plataforma}`;
+    contenedor.appendChild(a);
+}
+
+// Extrae Año y si es Película desde anime.ficha
+function extraerDatosFicha(ficha) {
+    let anio = null;
+    let esPelicula = false;
+    (ficha || []).forEach(dato => {
+        const matchAnio = dato.match(/a[ñn]o:\s*(\d{4})/i);
+        if (matchAnio) anio = parseInt(matchAnio[1], 10);
+        if (/formato:\s*.*pel[ií]cula/i.test(dato)) esPelicula = true;
+    });
+    return { anio, esPelicula };
+}
+
+function elegirMejorAnime(resultados, anioObjetivo) {
+    // 1. Quedarse solo con series o películas
+    const validos = (resultados || []).filter(
+        item => item.media_type === "tv" || item.media_type === "movie"
+    );
+    if (validos.length === 0) return null;
+
+    // 2. Priorizar estrictamente género Animación (ID 16 en TMDB)
+    const animados = validos.filter(
+        item => Array.isArray(item.genre_ids) && item.genre_ids.includes(16)
+    );
+    if (animados.length === 0) return null;
+
+    // 3. Si tenemos año en la ficha, buscar coincidencia exacta o ±1 año
+    if (anioObjetivo) {
+        const porAnio = animados.find(item => {
+            const fecha = item.first_air_date || item.release_date || "";
+            const anioItem = parseInt(fecha.slice(0, 4), 10);
+            return anioItem && Math.abs(anioItem - anioObjetivo) <= 1;
+        });
+        if (porAnio) return porAnio;
+    }
+
+    // 4. Si no coincidió el año, devolver el primer resultado animado
+    return animados[0];
+}
+
+async function buscarStreamingLatam(animeObj, cajaOficiales) {
+    const tituloBase = animeObj.tituloBusqueda || animeObj.titulo;
+    const tituloLimpio = tituloBase.replace(/\(.*?\)|\[.*?\]/g, "").trim();
+    const { anio, esPelicula } = extraerDatosFicha(animeObj.ficha);
+    const avisoSinOficial = `<p class="sin-oficial"><i class="fa-solid fa-circle-info"></i> Lamentablemente, por el momento no hay una vía legal para ver esta serie en Latinoamérica.</p>`;
+
+    cajaOficiales.innerHTML = `<p class="sin-oficial">Buscando disponibilidad legal en Latinoamérica...</p>`;
+
+    try {
+        // Intento 1: Búsqueda general filtrando por Animación + Año
+        const resBusqueda = await fetch(
+            `https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(tituloLimpio)}&language=es-MX`
+        );
+        const dataBusqueda = await resBusqueda.json();
+        let resultado = elegirMejorAnime(dataBusqueda.results, anio);
+
+        // Intento 2: Si el título es muy genérico (ej. "Monster" o "Rec") y no apareció en la primera página,
+        // buscamos directo en TV o Película filtrando por el año exacto de la ficha
+        if (!resultado && anio) {
+            const tipoEndpoint = esPelicula ? "movie" : "tv";
+            const paramAnio = esPelicula ? `year=${anio}` : `first_air_date_year=${anio}`;
+            const resExacta = await fetch(
+                `https://api.themoviedb.org/3/search/${tipoEndpoint}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(tituloLimpio)}&${paramAnio}&language=es-MX`
+            );
+            const dataExacta = await resExacta.json();
+            const conTipo = (dataExacta.results || []).map(item => ({ ...item, media_type: tipoEndpoint }));
+            resultado = elegirMejorAnime(conTipo, anio);
+        }
+
+        if (!resultado) {
+            cajaOficiales.innerHTML = avisoSinOficial;
+            return;
+        }
+
+        const resProv = await fetch(
+            `https://api.themoviedb.org/3/${resultado.media_type}/${resultado.id}/watch/providers?api_key=${TMDB_API_KEY}`
+        );
+        const dataProv = await resProv.json();
+        const resultadosPais = dataProv.results || {};
+
+        let regionEncontrada = null;
+        for (const pais of PAISES_LATAM) {
+            const info = resultadosPais[pais];
+            if (info && (info.flatrate || info.free || info.ads)) {
+                regionEncontrada = info;
+                break;
+            }
+        }
+
+        if (!regionEncontrada) {
+            cajaOficiales.innerHTML = avisoSinOficial;
+            return;
+        }
+
+        const lista = [
+            ...(regionEncontrada.flatrate || []),
+            ...(regionEncontrada.free || []),
+            ...(regionEncontrada.ads || [])
+        ];
+
+        const vistas = new Set();
+        cajaOficiales.innerHTML = "";
+
+        lista.forEach(prov => {
+            const nombreBase = prov.provider_name.replace(/ Amazon Channel| Apple TV Channel/gi, "").trim();
+            if (!vistas.has(nombreBase)) {
+                vistas.add(nombreBase);
+                renderizarBotonOficial(nombreBase, regionEncontrada.link, cajaOficiales);
+            }
+        });
+
+    } catch (error) {
+        cajaOficiales.innerHTML = avisoSinOficial;
+    }
+}
+
+// Ejecución
+if (tipo !== 'h') {
+    const seccionOficial = document.getElementById('oficial-section');
+    const cajaOficiales = document.getElementById('official-links');
+    seccionOficial.style.display = 'block';
+
+    if (anime.enlacesOficiales && anime.enlacesOficiales.length > 0) {
+        anime.enlacesOficiales.forEach(link => {
+            renderizarBotonOficial(link.plataforma, link.url, cajaOficiales);
+        });
+    } else {
+        buscarStreamingLatam(anime, cajaOficiales);
+    }
+}
+
+           // Generador de Botones de Descarga 
+            const cajaDescargas = document.getElementById('contenedor-descargas');
+            
+const servidoresDL = {
+    drive:     { nombre: "Google Drive", clase: "dl-drive",     icono: "fa-brands fa-google-drive" },
+    mega:      { nombre: "MEGA",         clase: "dl-mega",      icono: "fa-solid fa-cloud-arrow-down" },
+    mediafire: { nombre: "MediaFire",    clase: "dl-mediafire", icono: "fa-solid fa-cloud-arrow-down" },
+    terabox:   { nombre: "TeraBox",      clase: "dl-terabox",   icono: "fa-solid fa-cloud-arrow-down" }
+};
+
+function crearBotonDescarga(linkData) {
+    const srv = servidoresDL[(linkData.servidor || '').toLowerCase()]
+        || { nombre: linkData.servidor || "Enlace", clase: "dl-otro", icono: "fa-solid fa-cloud-arrow-down" };
+
+    const a = document.createElement('a');
+    a.href = linkData.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.className = `btn-descarga ${srv.clase}`;
+
+    const i = document.createElement('i');
+    i.className = srv.icono;
+    a.appendChild(i);
+    a.appendChild(document.createTextNode(" " + srv.nombre));
+    return a;
+}
+
+            // ¿Los enlaces son solo plantilla? (vacío o enlace de relleno)
+const PLACEHOLDERS = ['bad-boysTBX'];
+const todosLosLinks = (anime.descargas || []).flatMap(d => d.links ? d.links : [d]);
+const sinEnlaces = todosLosLinks.length === 0 ||
+    todosLosLinks.every(l => !l.url || PLACEHOLDERS.some(p => l.url.includes(p)));
+
+if (sinEnlaces) {
+    document.getElementById('btn-reveal-downloads').style.display = 'none';
+    cajaDescargas.style.display = 'block';
+    cajaDescargas.innerHTML = `<p class="aviso-pendiente"><i class="fa-solid fa-triangle-exclamation"></i> <strong>Aviso:</strong> Los enlaces de descarga de este título todavía no están disponibles. La ficha ya está creada y los enlaces se agregarán más adelante.</p>`;
+} else if (anime.descargas && anime.descargas.length > 0) {
+                if (anime.tipoDescarga === 'secciones' || anime.descargas[0].titulo) {
+                    anime.descargas.forEach(seccion => {
+                        const franja = document.createElement('h3');
+                        franja.className = 'one-part'; 
+                        franja.innerText = seccion.titulo;
+                        
+                        const divBtns = document.createElement('div');
+                        divBtns.style.textAlign = "center";
+                        seccion.links.forEach(link => divBtns.appendChild(crearBotonDescarga(link)));
+
+                        cajaDescargas.appendChild(franja);
+                        cajaDescargas.appendChild(divBtns);
+                    });
+                } else {
+                    const divBtns = document.createElement('div');
+                    divBtns.style.textAlign = "center";
+                    anime.descargas.forEach(link => divBtns.appendChild(crearBotonDescarga(link)));
+                    cajaDescargas.appendChild(divBtns);
+                }
+            }
+
+            // Lógica Botón Revelar Descargas
+            const btnReveal = document.getElementById('btn-reveal-downloads');
+            if(btnReveal) {
+                btnReveal.addEventListener('click', function() {
+                    this.style.display = 'none';
+                    cajaDescargas.style.display = 'block';
+                });
+            }
+
+        } else {
+            // Si el ID no existe, manda a 404
+            window.location.href = '404.html';
+        }
+    });
+
+    </script>
+</body>
+</html>
