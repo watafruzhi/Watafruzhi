@@ -13685,7 +13685,7 @@ Un poder por el que el Señor Oscuro haría cualquier cosa por conseguir.
         // Descargas directas (sin secciones)
         tipoDescarga: "",
         descargas: [
-            { servidor: "mediafire", url: "https://ouo.io/wRMIfp" },
+            { servidor: "mediafire", url: "https://ouo.io/7L8KRA" },
         ]
     },
 
